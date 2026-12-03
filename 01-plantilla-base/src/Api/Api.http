@@ -1,0 +1,52 @@
+# Pruebas rápidas desde Visual Studio o VS Code (extensión REST Client): clic en "Send Request".
+# CAMBIA AQUÍ: el puerto si lo cambiaste en Properties/launchSettings.json
+@api = http://localhost:5010
+
+GET {{api}}/api/productos
+Accept: application/json
+
+###
+GET {{api}}/api/productos?nombre=tarjeta
+
+###
+GET {{api}}/api/productos/1
+
+###
+POST {{api}}/api/productos
+Content-Type: application/json
+
+{
+  "nombre": "Libreta de ahorro",
+  "descripcion": "Libreta física para cuenta de ahorro",
+  "precio": 200,
+  "stock": 50
+}
+
+###
+# Debe responder 400 con los errores de validación
+POST {{api}}/api/productos
+Content-Type: application/json
+
+{
+  "nombre": "",
+  "precio": 0,
+  "stock": -1
+}
+
+###
+PUT {{api}}/api/productos/1
+Content-Type: application/json
+
+{
+  "nombre": "Talonario de cheques",
+  "descripcion": "25 cheques",
+  "precio": 300,
+  "stock": 100,
+  "activo": true
+}
+
+###
+DELETE {{api}}/api/productos/3
+
+###
+GET {{api}}/health

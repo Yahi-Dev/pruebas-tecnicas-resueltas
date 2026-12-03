@@ -6,12 +6,14 @@ Material de consulta para pruebas técnicas de desarrollador .NET (C#, ASP.NET C
 
 1. [GUIA-90-MINUTOS.md](GUIA-90-MINUTOS.md): qué hacer minuto a minuto y a qué carpeta ir según lo que pida la prueba.
 2. [00-chuleta/CHULETA.md](00-chuleta/CHULETA.md): comandos, errores comunes, teoría y cómo diagnosticar.
+3. [01-plantilla-base](01-plantilla-base): solución .NET 8 lista para clonar y empezar a trabajar en menos de 5 minutos.
 
 ## Índice
 
 | # | Proyecto | Úsalo cuando la prueba pida... |
 |---|---|---|
 | 00 | [chuleta](00-chuleta/CHULETA.md) | repasar en 5 minutos comandos, errores comunes, teoría y cómo diagnosticar |
+| 01 | [plantilla-base](01-plantilla-base) | crear una API desde cero: CRUD con capas, EF Core, validaciones, manejo de errores y tests |
 
 ## Cómo están escritos los comentarios
 
