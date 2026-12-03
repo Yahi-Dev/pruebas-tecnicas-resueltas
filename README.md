@@ -20,6 +20,7 @@ Material de consulta para pruebas técnicas de desarrollador .NET (C#, ASP.NET C
 | 05 | [code-review](05-code-review) | revisar un pull request y dejar comentarios |
 | 06 | [plantilla-angular](06-plantilla-angular) | un frontend en Angular que consuma la API |
 | 07 | [solid-antes-y-despues](07-solid-antes-y-despues) | explicar o aplicar los principios SOLID |
+| 08 | [transferencia-entre-cuentas](08-transferencia-entre-cuentas) | mover dinero entre cuentas con transacción y control de concurrencia |
 | 15 | [consumir-api-externa](15-consumir-api-externa) | integrar una API REST externa con reintentos, timeouts y caché |
 | 16 | [servicio-soap](16-servicio-soap) | exponer o consumir un servicio SOAP (WSDL) |
 

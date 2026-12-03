@@ -1,0 +1,42 @@
+@api = http://localhost:5080
+
+### Cuentas semilla: 1 = 10,000 | 2 = 5,000 | 3 = 0
+GET {{api}}/api/cuentas
+
+### Transferencia correcta (200 con el comprobante)
+POST {{api}}/api/transferencias
+Content-Type: application/json
+
+{
+  "cuentaOrigenId": 1,
+  "cuentaDestinoId": 2,
+  "monto": 1500.50,
+  "descripcion": "Pago de alquiler"
+}
+
+### Saldo y movimientos de la cuenta origen (débito con la misma referencia que el crédito)
+GET {{api}}/api/cuentas/1
+
+### 400: monto negativo
+POST {{api}}/api/transferencias
+Content-Type: application/json
+
+{ "cuentaOrigenId": 1, "cuentaDestinoId": 2, "monto": -50 }
+
+### 400: misma cuenta
+POST {{api}}/api/transferencias
+Content-Type: application/json
+
+{ "cuentaOrigenId": 1, "cuentaDestinoId": 1, "monto": 100 }
+
+### 404: cuenta inexistente
+POST {{api}}/api/transferencias
+Content-Type: application/json
+
+{ "cuentaOrigenId": 999, "cuentaDestinoId": 2, "monto": 100 }
+
+### 422: saldo insuficiente (la cuenta 3 tiene 0)
+POST {{api}}/api/transferencias
+Content-Type: application/json
+
+{ "cuentaOrigenId": 3, "cuentaDestinoId": 1, "monto": 100 }
