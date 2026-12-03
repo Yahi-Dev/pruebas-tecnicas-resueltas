@@ -1,0 +1,20 @@
+### Pedidos de prueba. El dashboard de Hangfire está en http://localhost:5200/hangfire
+@url = http://localhost:5200
+
+### Cuentas: los saldos de 1 y 2 ya tienen el interés de hoy (el worker corre al arrancar)
+GET {{url}}/api/cuentas
+
+### Bitácora: una ejecución de InteresesDiarios cada 30 segundos (las siguientes del día procesan 0)
+GET {{url}}/api/procesos/ejecuciones
+
+### Correr los intereses ahora: devuelve 0 si ya se aplicaron hoy
+POST {{url}}/api/procesos/intereses
+
+### Préstamos: P-0001 y P-0004 están vencidos por fecha, pero siguen "Vigente" hasta que corra el trabajo
+GET {{url}}/api/prestamos
+
+### Encolar en Hangfire el trabajo de préstamos vencidos (202 con el id del trabajo)
+POST {{url}}/api/procesos/prestamos-vencidos
+
+### Otra vez los préstamos: P-0001 y P-0004 ya salen "Vencido" con sus días de atraso
+GET {{url}}/api/prestamos
