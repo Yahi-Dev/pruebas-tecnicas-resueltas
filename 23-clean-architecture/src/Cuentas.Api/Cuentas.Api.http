@@ -1,0 +1,41 @@
+# Peticiones de prueba (Visual Studio o la extensión REST Client de VS Code). La API corre en el puerto 5230.
+@api = http://localhost:5230/api/cuentas
+
+### Listar (filtro opcional por titular)
+GET {{api}}?titular=ana&pagina=1&tamanoPagina=20
+
+### Detalle con los últimos movimientos
+GET {{api}}/1
+
+### Abrir: 201 con Location
+POST {{api}}
+Content-Type: application/json
+
+{ "titular": "Pedro Almonte", "tipo": "Corriente", "depositoInicial": 1500 }
+
+### Abrir bajo el mínimo: 422 (regla del dominio)
+POST {{api}}
+Content-Type: application/json
+
+{ "titular": "Pedro Almonte", "tipo": "Ahorro", "depositoInicial": 100 }
+
+### Abrir con datos inválidos: 400 con un error por campo (validador de Application)
+POST {{api}}
+Content-Type: application/json
+
+{ "titular": "", "tipo": "Ahorro", "depositoInicial": 10.555 }
+
+### Depositar
+POST {{api}}/3/depositos
+Content-Type: application/json
+
+{ "monto": 800, "descripcion": "Depósito en ventanilla" }
+
+### Retirar más que el saldo: 422
+POST {{api}}/3/retiros
+Content-Type: application/json
+
+{ "monto": 50000 }
+
+### Cuenta que no existe: 404
+GET {{api}}/999
