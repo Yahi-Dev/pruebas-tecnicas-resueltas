@@ -1,0 +1,58 @@
+# Peticiones de prueba (Visual Studio o la extensión REST Client de VS Code). La API corre en el puerto 5240.
+# Cuentas de ejemplo: 1000000001 Ana (DOP 25,000), 1000000002 Luis (DOP 8,500), 1000000003 Carmen (DOP 1,200),
+# 1000000004 José (USD 3,000) y 1000000005 Rosa (bloqueada).
+@api = http://localhost:5240/api
+
+### Detalle con los últimos movimientos
+GET {{api}}/cuentas/1000000001
+
+### Abrir una cuenta: 201 con Location
+POST {{api}}/cuentas
+Content-Type: application/json
+
+{ "titular": "Pedro Almonte", "moneda": "DOP" }
+
+### Depositar
+POST {{api}}/cuentas/1000000002/depositos
+Content-Type: application/json
+
+{ "monto": 1500, "moneda": "DOP", "concepto": "Depósito en ventanilla" }
+
+### Retirar (en el log sale el aviso de AvisoDeRetiro)
+POST {{api}}/cuentas/1000000002/retiros
+Content-Type: application/json
+
+{ "monto": 500, "moneda": "DOP" }
+
+### Transferir: 200 con los dos saldos
+POST {{api}}/transferencias
+Content-Type: application/json
+
+{ "origen": "1000000001", "destino": "1000000002", "monto": 5000, "moneda": "DOP" }
+
+### Sin fondos: 422 con "codigo": "saldo-insuficiente"
+POST {{api}}/transferencias
+Content-Type: application/json
+
+{ "origen": "1000000003", "destino": "1000000001", "monto": 5000, "moneda": "DOP" }
+
+### A una cuenta en dólares: 422 con "codigo": "moneda-distinta"
+POST {{api}}/transferencias
+Content-Type: application/json
+
+{ "origen": "1000000001", "destino": "1000000004", "monto": 1000, "moneda": "DOP" }
+
+### Cuenta bloqueada: 422 con "codigo": "cuenta-bloqueada"
+POST {{api}}/cuentas/1000000005/retiros
+Content-Type: application/json
+
+{ "monto": 100, "moneda": "DOP" }
+
+### Bloquear una cuenta
+POST {{api}}/cuentas/1000000003/bloqueo
+Content-Type: application/json
+
+{ "motivo": "Revisión de cumplimiento" }
+
+### Cuenta que no existe: 404
+GET {{api}}/cuentas/9999999999

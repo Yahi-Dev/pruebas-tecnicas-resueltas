@@ -36,6 +36,7 @@ Material de consulta para pruebas técnicas de desarrollador .NET (C#, ASP.NET C
 | 21 | [cqrs-mediatr](21-cqrs-mediatr) | CQRS, MediatR o pipeline behaviors |
 | 22 | [patrones-de-diseno](22-patrones-de-diseno) | aplicar o explicar patrones de diseño |
 | 23 | [clean-architecture](23-clean-architecture) | organizar una solución por capas y justificar cada decisión |
+| 24 | [ddd-dominio-rico](24-ddd-dominio-rico) | modelar el dominio con las reglas dentro de las entidades (DDD) |
 | 26 | [auth-jwt](26-auth-jwt) | login, JWT, roles y endpoints protegidos |
 | 27 | [validador-cedula-dominicana](27-validador-cedula-dominicana) | validar la cédula dominicana |
 | 28 | [calculadora-prestamos](28-calculadora-prestamos) | calcular la cuota de un préstamo y su tabla de amortización |
