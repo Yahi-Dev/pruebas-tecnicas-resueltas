@@ -14,7 +14,7 @@ Mantenimiento de clientes con controllers y vistas Razor (no una API). Tiene Vie
 
 ## Copiar y pegar en 8 pasos
 
-1. `dotnet new web -n ClientesMvc`. Es el proyecto vacío: no trae `wwwroot/lib` porque Bootstrap y jQuery van por CDN.
+1. `dotnet new web -n ClientesMvc -f net8.0`. Es el proyecto vacío: no trae `wwwroot/lib` porque Bootstrap y jQuery van por CDN.
 2. Paquetes: `dotnet add package Microsoft.EntityFrameworkCore.Sqlite --version 8.0.34`. Si quieres el switch, agrega también `.SqlServer` con la misma versión.
 3. Copia `Models/`, `Validaciones/` y `Data/` de `src/ClientesMvc`. Cambia la entidad, el ViewModel y los mensajes donde dice `CAMBIA AQUÍ`.
 4. Copia `Program.cs` y `appsettings.json` (proveedor y cadenas de conexión).

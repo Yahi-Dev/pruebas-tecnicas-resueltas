@@ -15,7 +15,7 @@ Servicio SOAP de cuentas hospedado en ASP.NET Core con CoreWCF 1.9.2 (BasicHttpB
 ## Copiar y pegar en 7 pasos
 
 1. Contratos: copia `src/Contratos` (contrato + DataContracts). Cambia `Soap.Namespace`, las operaciones y los mensajes donde dice `CAMBIA AQUÍ`. Paquete: `System.ServiceModel.Primitives` 8.1.2.
-2. Servidor: `dotnet new web -n ServidorSoap`, `dotnet add package CoreWCF.Http --version 1.9.2`, `dotnet add package CoreWCF.Primitives --version 1.9.2` y la referencia a Contratos.
+2. Servidor: `dotnet new web -n ServidorSoap -f net8.0`, `dotnet add package CoreWCF.Http --version 1.9.2`, `dotnet add package CoreWCF.Primitives --version 1.9.2` y la referencia a Contratos.
 3. Copia `Program.cs`, `ServicioCuentas.cs`, `RepositorioCuentas.cs` y `LogErroresBehavior.cs` de `src/ServidorSoap`. Ajusta `RutaServicio` y las reglas de negocio.
 4. `dotnet run --project src/ServidorSoap` y abre `http://localhost:5160/ServicioCuentas.svc?wsdl`.
 5. Cliente que comparte la librería de contratos: copia `src/ClienteSoap` (paquetes `System.ServiceModel.Http` y `System.ServiceModel.Primitives` 8.1.2 y `Microsoft.Extensions.Hosting` 8.0.1) y pon la URL en su `appsettings.json`.
