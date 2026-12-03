@@ -1,0 +1,28 @@
+# Pruebas rápidas desde Visual Studio o VS Code (extensión REST Client): clic en "Send Request".
+# Las descargas muestran el header Content-Disposition; para guardar el archivo usa la página (http://localhost:5180)
+# o curl -OJ. CAMBIA AQUÍ: el puerto si lo cambiaste.
+@api = http://localhost:5180
+
+### Cuentas
+GET {{api}}/api/cuentas
+
+### Estado de cuenta en JSON (para revisar saldos y totales)
+GET {{api}}/api/cuentas/1/estado-cuenta?desde=2026-01-01&hasta=2026-01-31
+
+### Excel
+GET {{api}}/api/cuentas/1/estado-cuenta/excel?desde=2026-01-01&hasta=2026-03-31
+
+### PDF
+GET {{api}}/api/cuentas/1/estado-cuenta/pdf?desde=2026-01-01&hasta=2026-03-31
+
+### 400: desde posterior a hasta
+GET {{api}}/api/cuentas/1/estado-cuenta/pdf?desde=2026-03-01&hasta=2026-01-31
+
+### 400: más de un año
+GET {{api}}/api/cuentas/1/estado-cuenta/excel?desde=2026-01-01&hasta=2027-01-01
+
+### 400: faltan las fechas
+GET {{api}}/api/cuentas/1/estado-cuenta/excel
+
+### 404: la cuenta no existe
+GET {{api}}/api/cuentas/99/estado-cuenta/pdf?desde=2026-01-01&hasta=2026-01-31

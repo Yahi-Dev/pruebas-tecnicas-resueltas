@@ -28,6 +28,7 @@ Material de consulta para pruebas técnicas de desarrollador .NET (C#, ASP.NET C
 | 15 | [consumir-api-externa](15-consumir-api-externa) | integrar una API REST externa con reintentos, timeouts y caché |
 | 16 | [servicio-soap](16-servicio-soap) | exponer o consumir un servicio SOAP (WSDL) |
 | 17 | [mvc-razor-crud](17-mvc-razor-crud) | un CRUD con vistas (MVC y Razor) en vez de una API |
+| 18 | [reportes-excel-pdf](18-reportes-excel-pdf) | generar reportes o estados de cuenta en Excel o PDF |
 
 ## Cómo están escritos los comentarios
 
