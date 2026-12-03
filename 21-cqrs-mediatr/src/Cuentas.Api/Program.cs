@@ -39,7 +39,9 @@ builder.Services.AddProblemDetails(opciones => opciones.CustomizeProblemDetails 
     contexto.ProblemDetails.Extensions.TryAdd("traceId", Activity.Current?.Id ?? contexto.HttpContext.TraceIdentifier));
 builder.Services.AddExceptionHandler<ManejadorErrores>();
 
-builder.Services.AddControllers()
+// OJO: sin SuppressImplicit..., un "titular" que falta o viene null lo rechaza [ApiController] en inglés
+//      ("The Titular field is required.") antes de llegar a MediatR. Así todo el formato lo revisa FluentValidation.
+builder.Services.AddControllers(o => o.SuppressImplicitRequiredAttributeForNonNullableReferenceTypes = true)
     .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();

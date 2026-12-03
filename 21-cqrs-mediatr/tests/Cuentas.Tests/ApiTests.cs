@@ -42,6 +42,18 @@ public class ApiTests(ApiFactory factory) : IClassFixture<ApiFactory>
     }
 
     [Fact]
+    public async Task Post_SinTitular_Devuelve400DelValidadorEnEspanol()
+    {
+        // Sin SuppressImplicit... en Program.cs, esto respondería "The Titular field is required." sin pasar por MediatR.
+        var respuesta = await _cliente.PostAsJsonAsync("/api/cuentas", new { tipo = "Ahorro", depositoInicial = 1000 });
+
+        respuesta.StatusCode.Should().Be(HttpStatusCode.BadRequest);
+        var problema = await JsonAsync(respuesta);
+        problema.GetProperty("title").GetString().Should().Be("Los datos enviados no son válidos.");
+        problema.GetProperty("errors").GetProperty("Titular")[0].GetString().Should().Be("'Titular' no debería estar vacío.");
+    }
+
+    [Fact]
     public async Task Post_TipoNumericoQueNoExiste_Devuelve400PorElTipo()
     {
         // JsonStringEnumConverter acepta números: el 5 llega como un TipoCuenta que no existe y lo para IsInEnum.

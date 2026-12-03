@@ -3,7 +3,7 @@
 ## Enunciado
 > La API de cuentas con CQRS y MediatR: Commands y Queries, Handlers, pipeline behaviors de validación y logging. Cuándo vale la pena y cuándo es sobreingeniería.
 
-API en el puerto 5210 con 5 casos de uso (3 Commands y 2 Queries), un archivo por caso de uso, y dos behaviors que envuelven a todos. 34 tests.
+API en el puerto 5210 con 5 casos de uso (3 Commands y 2 Queries), un archivo por caso de uso, y dos behaviors que envuelven a todos. 35 tests.
 
 | Caso de uso | Tipo | Endpoint | Respuestas |
 |---|---|---|---|
@@ -104,7 +104,8 @@ Sin pipeline, la validación y el log se llaman a mano en cada endpoint, o con u
 | Todo pasa sin validar y no hay ningún error | Falta `AddValidatorsFromAssemblyContaining<Program>()`, o los validadores están en otro proyecto. | Registrarlos desde el proyecto donde están. |
 | Un dato inválido devuelve 500 con `FluentValidation.ValidationException: Validation failed:` | Falta `AddExceptionHandler<ManejadorErrores>()` o `app.UseExceptionHandler()`. | Los dos, más `AddProblemDetails()`. |
 | Mensajes en inglés: `'Titular' must not be empty.` | FluentValidation usa la cultura del servidor. | `ValidatorOptions.Global.LanguageManager.Culture = new CultureInfo("es")`, o `WithMessage` en cada regla. |
-| 400 con `"$.tipo": ["The JSON value could not be converted to Cuentas.Api.Cuentas.AbrirCuentaCommand. Path: $.tipo ..."]` y `"comando": ["The comando field is required."]` | El tipo llegó como un texto que no existe (`"Plazo"`). Lo rechaza `[ApiController]` antes de llegar a MediatR. | Mandar `"Ahorro"` o `"Corriente"`. Un número que no existe (`5`) sí llega y lo para `IsInEnum`. |
+| 400 con `"$.tipo": ["The JSON value could not be converted to Cuentas.Api.Cuentas.AbrirCuentaCommand. Path: $.tipo ..."]` | El tipo llegó como un texto que no existe (`"Plazo"`). Lo rechaza `[ApiController]` antes de llegar a MediatR. | Mandar `"Ahorro"` o `"Corriente"`. Un número que no existe (`5`) sí llega y lo para `IsInEnum`. |
+| 400 en inglés `"The Titular field is required."` cuando falta el titular (y además `"comando": ["The comando field is required."]` con el tipo `"Plazo"`) | Sin `SuppressImplicitRequiredAttributeForNonNullableReferenceTypes`, `[ApiController]` revisa los `string` no anulables antes que MediatR y FluentValidation. | La opción en `AddControllers` (ya está). Así sale `'Titular' no debería estar vacío.` |
 | Cada 400, 404 o 422 deja en el log un `fail: Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddleware[1]` con stack trace | En .NET 8 el middleware registra toda excepción, aunque un `IExceptionHandler` la maneje. | `"Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddleware": "None"` en `appsettings.json` (ya está). Los 500 los registra `ManejadorErrores` con la excepción. |
 | `error CS1593: Delegate 'RequestHandlerDelegate<CuentaDetalleDto>' does not take 0 arguments` en un test | En MediatR 12.5 el delegado `next` recibe el `CancellationToken`. | `_ => ...` en vez de `() => ...`. |
 | `A second operation was started on this context instance before a previous operation completed.` | Los validadores corren con `Task.WhenAll` y dos consultan el mismo `DbContext` a la vez. | Correrlos uno por uno, como `ValidationBehavior`. |
@@ -121,7 +122,7 @@ Sin pipeline, la validación y el log se llaman a mano en cada endpoint, o con u
 ```bash
 cd 21-cqrs-mediatr
 dotnet run --project src/Cuentas.Api     # abre http://localhost:5210/swagger
-dotnet test                              # 34 tests
+dotnet test                              # 35 tests
 
 curl "http://localhost:5210/api/cuentas?titular=ana"
 curl http://localhost:5210/api/cuentas/1
