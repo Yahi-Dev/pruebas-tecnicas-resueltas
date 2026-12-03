@@ -11,7 +11,7 @@
 `antes/` es la API con los 11 errores, tal como la daría el evaluador (sin pistas en los comentarios). `despues/` es la misma API corregida, con los mismos nombres de archivo para compararlas lado a lado, y cada arreglo marcado con `// OJO (error N)`, numerado igual que la tabla de abajo. Copia siempre de `despues/`.
 
 ## Copiar y pegar en 7 pasos
-1. Compila la API que te den (`dotnet build`) y anota los warnings: CS8602 (posible null), CS4014 (falta un `await`), EF1002 (SQL interpolado en `FromSqlRaw`). Ya son pistas.
+1. Compila la API que te den (`dotnet build`) y anota los warnings: CS8602 (posible null), CS4014 (falta un `await`), EF1002 (SQL interpolado en `FromSqlRaw`). Ya son pistas. OJO: el compilador no lo ve todo; en `antes/` solo sale CS8602, porque el SQL se arma concatenado en una variable (EF1002 solo marca el interpolado dentro de la llamada) y un `async void` nunca da CS4014. El resto sale con Ctrl+F (paso 5).
 2. En `appsettings.json`, dentro de `Logging:LogLevel`, agrega `"Microsoft.EntityFrameworkCore.Database.Command": "Information"` y llama cada endpoint una vez desde Swagger: en la consola verás el SQL (N+1, inyección) y las excepciones.
 3. En `Program.cs` copia los PASO 2, 3 y 4 de [despues/CuentasApi/Program.cs](despues/CuentasApi/Program.cs): `AddDbContext` (Scoped) con sus servicios en `AddScoped`, `AddOptions<TasaCambioOptions>()...ValidateOnStart()` y `AddHttpClient<ITasaCambioService, TasaCambioService>(...)`.
 4. Copia `TasaCambioOptions` y `TasaCambioService` de [despues/CuentasApi/Services/TasaCambioService.cs](despues/CuentasApi/Services/TasaCambioService.cs) y la sección `"TasaCambio"` de [despues/CuentasApi/appsettings.json](despues/CuentasApi/appsettings.json); cambia la URL base y la ruta del servicio real.
