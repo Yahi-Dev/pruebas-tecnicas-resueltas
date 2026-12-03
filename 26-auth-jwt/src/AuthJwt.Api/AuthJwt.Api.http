@@ -1,0 +1,81 @@
+# Flujo completo: registro -> login -> copiar el token -> llamadas con y sin token.
+# El Admin inicial sale de appsettings.Development.json (AdminInicial).
+@api = http://localhost:5260
+
+### 1) Registro (201). Siempre crea rol Usuario, aunque el JSON mande "rol": "Admin".
+POST {{api}}/api/auth/registro
+Content-Type: application/json
+
+{
+  "email": "ana.perez@banco.local",
+  "nombreCompleto": "Ana Pérez",
+  "password": "Clave12345",
+  "rol": "Admin"
+}
+
+### 2) Registro con el mismo email (409)
+POST {{api}}/api/auth/registro
+Content-Type: application/json
+
+{ "email": "ANA.PEREZ@banco.local", "nombreCompleto": "Ana Pérez", "password": "Clave12345" }
+
+### 3) Registro inválido (400 con un error por campo)
+POST {{api}}/api/auth/registro
+Content-Type: application/json
+
+{ "email": "no-es-email", "nombreCompleto": "", "password": "corta" }
+
+### 4) Login del usuario (200 con token, expiraEn, email y rol)
+# @name loginUsuario
+POST {{api}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "ana.perez@banco.local", "password": "Clave12345" }
+
+### 5) Login del Admin
+# @name loginAdmin
+POST {{api}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "admin@banco.local", "password": "Admin12345" }
+
+### 6) Contraseña mala o email inexistente: 401 con el MISMO mensaje
+POST {{api}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "ana.perez@banco.local", "password": "Equivocada1" }
+
+### Copiar el token: VS Code (REST Client) y Visual Studio 17.12+ lo toman solos de la respuesta del login.
+# Si tu editor no lo soporta, pega el token a mano: @tokenUsuario = eyJhbGciOi...
+@tokenUsuario = {{loginUsuario.response.body.$.token}}
+@tokenAdmin = {{loginAdmin.response.body.$.token}}
+
+### 7) Sin token: 401
+GET {{api}}/api/cuentas
+
+### 8) Con token de cualquier rol: 200
+GET {{api}}/api/cuentas
+Authorization: Bearer {{tokenUsuario}}
+
+### 9) Quién soy: los claims del token
+GET {{api}}/api/auth/yo
+Authorization: Bearer {{tokenUsuario}}
+
+### 10) Token de Usuario en un endpoint de Admin: 403
+GET {{api}}/api/usuarios
+Authorization: Bearer {{tokenUsuario}}
+
+### 11) Token de Admin: 200 (policy SoloAdmin)
+GET {{api}}/api/usuarios
+Authorization: Bearer {{tokenAdmin}}
+
+### 12) Cambiar el rol (Admin): 204. El usuario ve el rol nuevo cuando vuelve a hacer login.
+PUT {{api}}/api/usuarios/2/rol
+Authorization: Bearer {{tokenAdmin}}
+Content-Type: application/json
+
+{ "rol": "Admin" }
+
+### 13) Token alterado (cambia una letra de la firma): 401 con WWW-Authenticate: Bearer error="invalid_token"
+GET {{api}}/api/cuentas
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIn0.firma-que-no-cuadra

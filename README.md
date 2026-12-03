@@ -32,6 +32,7 @@ Material de consulta para pruebas técnicas de desarrollador .NET (C#, ASP.NET C
 | 17 | [mvc-razor-crud](17-mvc-razor-crud) | un CRUD con vistas (MVC y Razor) en vez de una API |
 | 18 | [reportes-excel-pdf](18-reportes-excel-pdf) | generar reportes o estados de cuenta en Excel o PDF |
 | 19 | [conciliacion-bancaria](19-conciliacion-bancaria) | comparar dos fuentes de datos y reportar coincidencias y diferencias |
+| 26 | [auth-jwt](26-auth-jwt) | login, JWT, roles y endpoints protegidos |
 
 ## Cómo están escritos los comentarios
 
