@@ -1,0 +1,36 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{B17CFCEE-15EC-45A6-865C-EC3B32860DF4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LinqEjercicios", "src\LinqEjercicios\LinqEjercicios.csproj", "{DBCC79F8-B1F7-46A5-94F6-9B15C57A45A6}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{51DCB144-1E84-4553-BCB3-76C21E0DCAAD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LinqEjercicios.Tests", "tests\LinqEjercicios.Tests\LinqEjercicios.Tests.csproj", "{2AABEB42-C38C-4986-B1BB-84535614FAB8}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{DBCC79F8-B1F7-46A5-94F6-9B15C57A45A6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DBCC79F8-B1F7-46A5-94F6-9B15C57A45A6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DBCC79F8-B1F7-46A5-94F6-9B15C57A45A6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DBCC79F8-B1F7-46A5-94F6-9B15C57A45A6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2AABEB42-C38C-4986-B1BB-84535614FAB8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2AABEB42-C38C-4986-B1BB-84535614FAB8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2AABEB42-C38C-4986-B1BB-84535614FAB8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2AABEB42-C38C-4986-B1BB-84535614FAB8}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{DBCC79F8-B1F7-46A5-94F6-9B15C57A45A6} = {B17CFCEE-15EC-45A6-865C-EC3B32860DF4}
+		{2AABEB42-C38C-4986-B1BB-84535614FAB8} = {51DCB144-1E84-4553-BCB3-76C21E0DCAAD}
+	EndGlobalSection
+EndGlobal
