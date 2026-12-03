@@ -1,0 +1,93 @@
+@* PARA USAR ESTE ARCHIVO
+   Qué hace: listado de clientes con búsqueda (formulario GET) y paginación simple; enlaces a Detalles, Editar y Eliminar.
+   Dónde va: Views/Clientes/ (el nombre del archivo = nombre de la acción Index).
+   Depende de: ClientesIndexViewModel (lo arma ClientesController.Index) y Validaciones/Cedulas.cs. *@
+@model ClientesIndexViewModel
+@{
+    ViewData["Title"] = "Clientes";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Clientes</h1>
+    <a class="btn btn-primary" asp-action="Create">Nuevo cliente</a>
+</div>
+
+@* Búsqueda por GET: la URL queda compartible (/Clientes?buscar=perez) y no necesita token antiforgery. *@
+<form asp-action="Index" method="get" class="row g-2 mb-3">
+    <div class="col-sm-8 col-md-6">
+        <input type="search" name="buscar" value="@Model.Buscar" class="form-control" placeholder="Nombre, apellido, correo o cédula" />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-outline-primary">Buscar</button>
+        @if (!string.IsNullOrWhiteSpace(Model.Buscar))
+        {
+            <a asp-action="Index" class="btn btn-link">Limpiar</a>
+        }
+    </div>
+</form>
+
+@if (Model.Clientes.Count == 0)
+{
+    <div class="alert alert-info">No hay clientes que coincidan con la búsqueda.</div>
+}
+else
+{
+    <table class="table table-striped table-hover align-middle">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Cédula</th>
+                <th>Correo</th>
+                <th>Teléfono</th>
+                <th>Estado</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var cliente in Model.Clientes)
+            {
+                <tr>
+                    <td>@cliente.Nombre @cliente.Apellido</td>
+                    <td>@Cedulas.Formatear(cliente.Cedula)</td>
+                    <td>@cliente.Email</td>
+                    <td>@cliente.Telefono</td>
+                    <td>
+                        @if (cliente.Activo)
+                        {
+                            <span class="badge bg-success">Activo</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Inactivo</span>
+                        }
+                    </td>
+                    <td class="text-end text-nowrap">
+                        @* asp-route-id arma /Clientes/Edit/5 según la ruta "default" de Program.cs. *@
+                        <a asp-action="Details" asp-route-id="@cliente.Id" class="btn btn-sm btn-outline-secondary">Detalles</a>
+                        <a asp-action="Edit" asp-route-id="@cliente.Id" class="btn btn-sm btn-outline-primary">Editar</a>
+                        <a asp-action="Delete" asp-route-id="@cliente.Id" class="btn btn-sm btn-outline-danger">Eliminar</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@* Paginación: asp-route-buscar y asp-route-pagina arman la query string y conservan la búsqueda al cambiar de página. *@
+<nav class="d-flex justify-content-between align-items-center" aria-label="Páginas">
+    <span class="text-muted">@Model.TotalClientes cliente(s), página @Model.Pagina de @Model.TotalPaginas</span>
+    <ul class="pagination mb-0">
+        <li class="page-item @(Model.HayAnterior ? "" : "disabled")">
+            <a class="page-link" asp-action="Index" asp-route-buscar="@Model.Buscar" asp-route-pagina="@(Model.Pagina - 1)">Anterior</a>
+        </li>
+        @for (var i = 1; i <= Model.TotalPaginas; i++)
+        {
+            <li class="page-item @(i == Model.Pagina ? "active" : "")">
+                <a class="page-link" asp-action="Index" asp-route-buscar="@Model.Buscar" asp-route-pagina="@i">@i</a>
+            </li>
+        }
+        <li class="page-item @(Model.HaySiguiente ? "" : "disabled")">
+            <a class="page-link" asp-action="Index" asp-route-buscar="@Model.Buscar" asp-route-pagina="@(Model.Pagina + 1)">Siguiente</a>
+        </li>
+    </ul>
+</nav>

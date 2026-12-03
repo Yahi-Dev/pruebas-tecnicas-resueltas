@@ -25,6 +25,7 @@ Material de consulta para pruebas técnicas de desarrollador .NET (C#, ASP.NET C
 | 10 | [sql-consultas](10-sql-consultas) | escribir consultas SQL: JOIN, GROUP BY, CTE, funciones de ventana, stored procedures, vistas, triggers |
 | 15 | [consumir-api-externa](15-consumir-api-externa) | integrar una API REST externa con reintentos, timeouts y caché |
 | 16 | [servicio-soap](16-servicio-soap) | exponer o consumir un servicio SOAP (WSDL) |
+| 17 | [mvc-razor-crud](17-mvc-razor-crud) | un CRUD con vistas (MVC y Razor) en vez de una API |
 
 ## Cómo están escritos los comentarios
 

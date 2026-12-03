@@ -1,0 +1,8 @@
+@* Validación en el navegador: jQuery Validation + unobtrusive leen los atributos data-val-* que generan los Tag Helpers
+   a partir de las DataAnnotations del ViewModel. Se agrega en cada formulario con:
+   @section Scripts { <partial name="_ValidationScriptsPartial" /> }
+   OJO: va DESPUÉS de jQuery (está en _Layout). El servidor valida igual: esto solo evita viajes por errores obvios. *@
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.21.0/jquery.validate.min.js"
+        integrity="sha384-INLNT6YPpjCRFM2xpOexEE3T4i2mIigf+Kr19b7a59RFtrVBZQzZWXkGuiMA/q1r" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/4.0.0/jquery.validate.unobtrusive.min.js"
+        integrity="sha384-DU2a51mTHKDhpXhTyJQ++hP8L9L8Gc48TlvbzBmUof71V7kNVs4ELmaVJKPxcAGn" crossorigin="anonymous"></script>

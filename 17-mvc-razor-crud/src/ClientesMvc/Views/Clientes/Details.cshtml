@@ -1,0 +1,31 @@
+@* Ficha de un cliente (solo lectura). VA CONECTADO CON: ClientesController.Details. *@
+@model Cliente
+@{
+    ViewData["Title"] = "Detalle del cliente";
+    var hoy = DateTime.Today;
+    var edad = hoy.Year - Model.FechaNacimiento.Year;
+    if (Model.FechaNacimiento.Date > hoy.AddYears(-edad))
+        edad--;
+}
+
+<h1 class="h3 mb-3">@Model.Nombre @Model.Apellido</h1>
+
+<dl class="row">
+    <dt class="col-sm-3">Cédula</dt>
+    <dd class="col-sm-9">@Cedulas.Formatear(Model.Cedula)</dd>
+
+    <dt class="col-sm-3">Correo</dt>
+    <dd class="col-sm-9">@Model.Email</dd>
+
+    <dt class="col-sm-3">Teléfono</dt>
+    <dd class="col-sm-9">@(Model.Telefono ?? "-")</dd>
+
+    <dt class="col-sm-3">Fecha de nacimiento</dt>
+    <dd class="col-sm-9">@Model.FechaNacimiento.ToString("dd/MM/yyyy") (@edad años)</dd>
+
+    <dt class="col-sm-3">Estado</dt>
+    <dd class="col-sm-9">@(Model.Activo ? "Activo" : "Inactivo")</dd>
+</dl>
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Editar</a>
+<a asp-action="Index" class="btn btn-outline-secondary">Volver al listado</a>

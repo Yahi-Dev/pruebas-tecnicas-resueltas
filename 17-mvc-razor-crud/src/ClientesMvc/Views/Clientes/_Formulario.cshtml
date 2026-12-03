@@ -1,0 +1,48 @@
+@* PARA USAR ESTE ARCHIVO
+   Qué hace: campos del formulario que comparten Create y Edit: label + input + mensaje de error por campo.
+   Dónde va: Views/Clientes/ (el "_" indica vista parcial). Se usa con <partial name="_Formulario" />.
+   Depende de: ClienteFormViewModel. asp-for toma nombre, tipo de input, [Display] y las reglas data-val-* del ViewModel.
+   CAMBIA AQUÍ: un bloque por campo de tu ViewModel. *@
+@model ClienteFormViewModel
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="Nombre" class="form-label"></label>
+        <input asp-for="Nombre" class="form-control" />
+        <span asp-validation-for="Nombre" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Apellido" class="form-label"></label>
+        <input asp-for="Apellido" class="form-control" />
+        <span asp-validation-for="Apellido" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Cedula" class="form-label"></label>
+        <input asp-for="Cedula" class="form-control" placeholder="001-1234567-8" />
+        @* VA CONECTADO CON: ClientesController.ValidarCedulaUnicaAsync, que agrega aquí el error de cédula duplicada. *@
+        <span asp-validation-for="Cedula" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email" class="form-control" placeholder="nombre@example.com" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Telefono" class="form-label"></label>
+        <input asp-for="Telefono" type="tel" class="form-control" placeholder="809-555-0100" />
+        <span asp-validation-for="Telefono" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="FechaNacimiento" class="form-label"></label>
+        @* [DataType(DataType.Date)] hace que asp-for genere type="date" con el valor en formato yyyy-MM-dd. *@
+        <input asp-for="FechaNacimiento" class="form-control" />
+        <span asp-validation-for="FechaNacimiento" class="text-danger"></span>
+    </div>
+    <div class="col-12">
+        <div class="form-check">
+            @* OJO: el checkbox va con un hidden "false" que agrega el Tag Helper; sin él, desmarcado no llegaría nada. *@
+            <input asp-for="Activo" class="form-check-input" />
+            <label asp-for="Activo" class="form-check-label"></label>
+        </div>
+    </div>
+</div>

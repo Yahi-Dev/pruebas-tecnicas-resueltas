@@ -1,0 +1,18 @@
+@* Confirmación de borrado. El GET solo muestra; el borrado real es el POST del formulario.
+   VA CONECTADO CON: ClientesController.Delete (GET) y ClientesController.DeleteConfirmed (POST con ActionName("Delete")). *@
+@model Cliente
+@{
+    ViewData["Title"] = "Eliminar cliente";
+}
+
+<h1 class="h3 mb-3">Eliminar cliente</h1>
+
+<div class="alert alert-warning">
+    ¿Seguro que quieres eliminar a <strong>@Model.Nombre @Model.Apellido</strong>
+    (cédula @Cedulas.Formatear(Model.Cedula))? Esta acción no se puede deshacer.
+</div>
+
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+</form>

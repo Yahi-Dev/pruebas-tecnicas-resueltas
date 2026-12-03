@@ -1,0 +1,25 @@
+@* Formulario de edición. VA CONECTADO CON: ClientesController.Edit (GET carga, POST valida y guarda). *@
+@model ClienteFormViewModel
+@{
+    ViewData["Title"] = "Editar cliente";
+}
+
+<h1 class="h3 mb-3">Editar cliente</h1>
+
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    @* SIN ESTO NO FUNCIONA: sin el Id oculto, el POST llega con Id = 0 y el controller responde 400 (no coincide con la URL). *@
+    <input type="hidden" asp-for="Id" />
+
+    <partial name="_Formulario" />
+
+    <div class="mt-4">
+        <button type="submit" class="btn btn-primary">Guardar cambios</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

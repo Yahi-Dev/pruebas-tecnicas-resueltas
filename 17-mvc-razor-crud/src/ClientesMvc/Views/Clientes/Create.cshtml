@@ -1,0 +1,25 @@
+@* Formulario de alta. VA CONECTADO CON: ClientesController.Create (GET muestra, POST valida y guarda). *@
+@model ClienteFormViewModel
+@{
+    ViewData["Title"] = "Nuevo cliente";
+}
+
+<h1 class="h3 mb-3">Nuevo cliente</h1>
+
+@* asp-action + method="post": el Tag Helper agrega solo el token antiforgery (<input name="__RequestVerificationToken">).
+   OJO: con un <form action="..."> escrito a mano NO lo agrega y el POST responde 400. *@
+<form asp-action="Create" method="post">
+    @* ModelOnly = solo errores generales (sin campo); los de cada campo salen junto a su input. *@
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <partial name="_Formulario" />
+
+    <div class="mt-4">
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

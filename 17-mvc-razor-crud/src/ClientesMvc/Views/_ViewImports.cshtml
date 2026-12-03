@@ -1,0 +1,6 @@
+@* Usings y Tag Helpers para TODAS las vistas. SIN ESTO NO FUNCIONA: sin @addTagHelper, asp-for, asp-action y
+   asp-validation-for salen tal cual en el HTML, los formularios no llevan el token antiforgery y los POST dan 400. *@
+@using ClientesMvc
+@using ClientesMvc.Models
+@using ClientesMvc.Validaciones
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers

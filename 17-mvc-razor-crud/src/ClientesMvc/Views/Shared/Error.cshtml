@@ -1,0 +1,10 @@
+@* Página de error de producción (app.UseExceptionHandler("/Home/Error")). No muestra detalles técnicos al usuario. *@
+@{
+    ViewData["Title"] = "Error";
+    var idSolicitud = System.Diagnostics.Activity.Current?.Id ?? Context.TraceIdentifier;
+}
+
+<h1 class="text-danger">Ocurrió un error</h1>
+<p>No pudimos completar la operación. Intenta de nuevo y, si el problema sigue, reporta este código:</p>
+<p><code>@idSolicitud</code></p>
+<a class="btn btn-secondary" asp-controller="Clientes" asp-action="Index">Volver al listado</a>

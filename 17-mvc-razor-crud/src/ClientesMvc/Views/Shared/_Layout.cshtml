@@ -1,0 +1,47 @@
+@* PARA USAR ESTE ARCHIVO
+   Qué hace: plantilla común de todas las páginas: Bootstrap 5 por CDN, menú, mensaje de éxito (TempData) y la
+             sección "Scripts" donde cada vista agrega lo suyo (la validación en el navegador).
+   Dónde va: Views/Shared/ (Views/_ViewStart.cshtml la asigna a todas las vistas).
+   OJO: Bootstrap, jQuery y jQuery Validation vienen de CDN: no hace falta wwwroot/lib. El atributo integrity es el hash
+        del archivo; si cambias la versión, cambia también el hash (o quita integrity). *@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Clientes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/css/bootstrap.min.css"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+</head>
+<body>
+    <nav class="navbar navbar-expand navbar-dark bg-dark mb-4">
+        <div class="container">
+            @* CAMBIA AQUÍ: nombre de la app y enlaces del menú. *@
+            <a class="navbar-brand" asp-controller="Clientes" asp-action="Index">Banco Ejemplo</a>
+            <div class="navbar-nav">
+                <a class="nav-link" asp-controller="Clientes" asp-action="Index">Clientes</a>
+                <a class="nav-link" asp-controller="Clientes" asp-action="Create">Nuevo cliente</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container pb-5">
+        @* VA CONECTADO CON: ClientesController, que escribe TempData["Exito"] antes de redirigir. TempData dura un request. *@
+        @if (TempData["Exito"] is string exito)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                @exito
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+            </div>
+        }
+
+        @RenderBody()
+    </main>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+            integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
