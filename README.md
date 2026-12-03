@@ -23,6 +23,7 @@ Material de consulta para pruebas técnicas de desarrollador .NET (C#, ASP.NET C
 | 08 | [transferencia-entre-cuentas](08-transferencia-entre-cuentas) | mover dinero entre cuentas con transacción y control de concurrencia |
 | 09 | [api-nivel-produccion](09-api-nivel-produccion) | una API lista para producción: logs, health checks, caché, versionado, rate limiting, Docker |
 | 10 | [sql-consultas](10-sql-consultas) | escribir consultas SQL: JOIN, GROUP BY, CTE, funciones de ventana, stored procedures, vistas, triggers |
+| 11 | [diseno-base-de-datos](11-diseno-base-de-datos) | diseñar un modelo de datos y normalizarlo |
 | 15 | [consumir-api-externa](15-consumir-api-externa) | integrar una API REST externa con reintentos, timeouts y caché |
 | 16 | [servicio-soap](16-servicio-soap) | exponer o consumir un servicio SOAP (WSDL) |
 | 17 | [mvc-razor-crud](17-mvc-razor-crud) | un CRUD con vistas (MVC y Razor) en vez de una API |
