@@ -1,0 +1,36 @@
+# PARA USAR ESTE ARCHIVO
+# Qué hace: levanta SQL Server 2022 y la API en modo SqlServer con un solo comando: docker compose up --build
+# Dónde va: raíz de 09-api-nivel-produccion, junto al Dockerfile.
+# Depende de: Dockerfile. API en http://localhost:5090/swagger, SQL Server en localhost,14330 (usuario sa).
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      # CAMBIA AQUÍ: contraseña solo para el contenedor local. SQL Server exige 8+ caracteres con mayúscula,
+      # minúscula, número y símbolo; si no la cumple, el contenedor se apaga a los pocos segundos.
+      MSSQL_SA_PASSWORD: "Cuentas#Local2026"
+    ports:
+      - "14330:1433"
+    healthcheck:
+      # OJO: en las imágenes 2022 recientes sqlcmd está en mssql-tools18 y necesita -C (confiar en el certificado).
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -C -Q \"SELECT 1\" || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  api:
+    build: .
+    depends_on:
+      sqlserver:
+        condition: service_healthy   # la API no arranca hasta que SQL Server responde
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development   # para tener Swagger; en producción se quita
+      # Las variables con __ reemplazan las secciones de appsettings.json (Database:Provider, ConnectionStrings:SqlServer).
+      Database__Provider: SqlServer
+      # OJO: dentro de la red de compose el servidor se llama como el servicio (sqlserver) y el puerto es 1433, no 14330.
+      ConnectionStrings__SqlServer: "Server=sqlserver,1433;Database=CuentasApi09Db;User Id=sa;Password=Cuentas#Local2026;TrustServerCertificate=True"
+    ports:
+      - "5090:8080"

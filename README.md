@@ -21,6 +21,7 @@ Material de consulta para pruebas técnicas de desarrollador .NET (C#, ASP.NET C
 | 06 | [plantilla-angular](06-plantilla-angular) | un frontend en Angular que consuma la API |
 | 07 | [solid-antes-y-despues](07-solid-antes-y-despues) | explicar o aplicar los principios SOLID |
 | 08 | [transferencia-entre-cuentas](08-transferencia-entre-cuentas) | mover dinero entre cuentas con transacción y control de concurrencia |
+| 09 | [api-nivel-produccion](09-api-nivel-produccion) | una API lista para producción: logs, health checks, caché, versionado, rate limiting, Docker |
 | 15 | [consumir-api-externa](15-consumir-api-externa) | integrar una API REST externa con reintentos, timeouts y caché |
 | 16 | [servicio-soap](16-servicio-soap) | exponer o consumir un servicio SOAP (WSDL) |
 

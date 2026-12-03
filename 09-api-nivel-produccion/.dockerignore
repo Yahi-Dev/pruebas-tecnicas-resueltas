@@ -1,0 +1,9 @@
+# Lo que no entra al contexto del build: salidas de compilación de Windows, logs, bases locales y tests.
+**/bin/
+**/obj/
+**/logs/
+**/*.db
+**/*.db-shm
+**/*.db-wal
+**/.vs/
+tests/

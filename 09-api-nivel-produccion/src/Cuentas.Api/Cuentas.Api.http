@@ -1,0 +1,51 @@
+@api = http://localhost:5090
+
+### Vivo (solo el proceso) y listo (incluye la base)
+GET {{api}}/health
+
+###
+GET {{api}}/health/ready
+
+### Primera página (10 por defecto)
+GET {{api}}/api/v1/cuentas
+
+### Filtros y paginación
+GET {{api}}/api/v1/cuentas?pagina=1&tamanoPagina=5&titular=mar&tipo=Ahorro&activa=true
+
+### Por id (la segunda vez sale de la caché)
+GET {{api}}/api/v1/cuentas/1
+
+### 404 con ProblemDetails, codigo y traceId
+GET {{api}}/api/v1/cuentas/999
+
+### Crear (201 + Location)
+POST {{api}}/api/v1/cuentas
+Content-Type: application/json
+
+{
+  "numeroCuenta": "2000000001",
+  "titular": "Cliente Nuevo",
+  "tipo": "Ahorro",
+  "saldoInicial": 1500.00
+}
+
+### 409: número repetido
+POST {{api}}/api/v1/cuentas
+Content-Type: application/json
+
+{ "numeroCuenta": "1000000001", "titular": "Otro Cliente", "tipo": "Ahorro", "saldoInicial": 0 }
+
+### 400: validaciones (número corto, titular vacío, sin tipo, saldo negativo)
+POST {{api}}/api/v1/cuentas
+Content-Type: application/json
+
+{ "numeroCuenta": "123", "titular": "", "saldoInicial": -1 }
+
+### Actualizar (204) y borra la cuenta de la caché
+PUT {{api}}/api/v1/cuentas/1
+Content-Type: application/json
+
+{ "titular": "María Fernández de Peña", "tipo": "Ahorro", "activa": true }
+
+### Eliminar (204; la segunda vez 404)
+DELETE {{api}}/api/v1/cuentas/12
