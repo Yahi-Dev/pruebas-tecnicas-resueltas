@@ -1,0 +1,234 @@
+/* Estilos de toda la app, sin librerías. CAMBIA AQUÍ los colores de :root. */
+:root {
+  --primario: #1d4ed8;
+  --primario-oscuro: #1e3a8a;
+  --peligro: #b91c1c;
+  --exito: #15803d;
+  --texto: #1f2937;
+  --texto-suave: #6b7280;
+  --borde: #d1d5db;
+  --fondo: #f3f4f6;
+  --tarjeta: #ffffff;
+
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--texto);
+  background: var(--fondo);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.pagina {
+  max-width: 1000px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  background: var(--tarjeta);
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
+}
+
+.encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+h1,
+h2 {
+  margin: 0;
+}
+
+h2 {
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+}
+
+/* Botones: primario por defecto, .secundario y .peligro. */
+button {
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--primario);
+  border-radius: 6px;
+  background: var(--primario);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: var(--primario-oscuro);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button.secundario {
+  background: #fff;
+  color: var(--primario);
+}
+
+button.secundario:hover:not(:disabled) {
+  background: #eff6ff;
+}
+
+button.peligro {
+  border-color: var(--peligro);
+  background: #fff;
+  color: var(--peligro);
+}
+
+button.peligro:hover:not(:disabled) {
+  background: #fef2f2;
+}
+
+input,
+select {
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  font: inherit;
+}
+
+input[aria-invalid='true'] {
+  border-color: var(--peligro);
+}
+
+/* Filtros arriba de la tabla. */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.filtros label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+/* Tabla. */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--borde);
+  text-align: left;
+}
+
+th {
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+.numero {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.acciones {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.etiqueta {
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
+.etiqueta.activa {
+  background: #dcfce7;
+  color: var(--exito);
+}
+
+.etiqueta.inactiva {
+  background: #f3f4f6;
+  color: var(--texto-suave);
+}
+
+.paginacion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.cargando,
+.vacio {
+  color: var(--texto-suave);
+}
+
+/* Avisos de éxito y error. */
+.aviso {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 1rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: 6px;
+}
+
+.aviso-exito {
+  background: #dcfce7;
+  color: var(--exito);
+}
+
+.aviso-error {
+  background: #fee2e2;
+  color: var(--peligro);
+}
+
+.aviso .cerrar {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+/* Formulario. */
+.formulario {
+  max-width: 420px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 0.9rem;
+}
+
+.campo-check {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.error-campo {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--peligro);
+}
+
+.botones {
+  display: flex;
+  gap: 0.5rem;
+}
