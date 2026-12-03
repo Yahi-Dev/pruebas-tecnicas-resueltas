@@ -1,0 +1,65 @@
+<!-- PARA USAR ESTE ARCHIVO
+     Qué hace: tabla de productos con Editar / Eliminar y los estados cargando, error y lista vacía.
+     VA CONECTADO CON: productos-lista.component.ts (productos(), cargando(), error(), cargar(), eliminar()). -->
+<section class="pagina">
+  <header class="pagina-encabezado">
+    <h1>Productos</h1>
+    <!-- CAMBIA AQUÍ: la ruta de "nuevo" tiene que existir en app.routes.ts. -->
+    <a routerLink="/productos/nuevo" class="btn btn-primario">Nuevo producto</a>
+  </header>
+
+  @if (cargando()) {
+    <p class="estado">Cargando...</p>
+  } @else if (error()) {
+    <div class="estado estado-error">
+      <span>No se pudo cargar la lista.</span>
+      <button type="button" class="btn btn-secundario" (click)="cargar()">Reintentar</button>
+    </div>
+  } @else if (productos().length === 0) {
+    <p class="estado">No hay productos registrados.</p>
+  } @else {
+    <div class="tabla-contenedor">
+      <table class="tabla">
+        <thead>
+          <tr>
+            <!-- CAMBIA AQUÍ: una columna por propiedad que quieras mostrar (th aquí y td abajo). -->
+            <th>Id</th>
+            <th>Nombre</th>
+            <th class="num">Precio</th>
+            <th class="num">Stock</th>
+            <th>Estado</th>
+            <th>Creado</th>
+            <th class="acciones">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- OJO: @for exige track. Con el id, Angular solo vuelve a pintar las filas que cambian. -->
+          @for (producto of productos(); track producto.id) {
+            <tr>
+              <td>{{ producto.id }}</td>
+              <td>
+                {{ producto.nombre }}
+                @if (producto.descripcion) {
+                  <small class="descripcion">{{ producto.descripcion }}</small>
+                }
+              </td>
+              <!-- 'RD$' es el símbolo que se muestra; cambia 'DOP' por tu moneda si hace falta. -->
+              <td class="num">{{ producto.precio | currency: 'DOP' : 'RD$' }}</td>
+              <td class="num">{{ producto.stock }}</td>
+              <td>
+                <span class="etiqueta" [class.etiqueta-inactiva]="!producto.activo">
+                  {{ producto.activo ? 'Activo' : 'Inactivo' }}
+                </span>
+              </td>
+              <td>{{ producto.fechaCreacion | date: 'dd/MM/yyyy HH:mm' }}</td>
+              <td class="acciones">
+                <a [routerLink]="['/productos', producto.id, 'editar']" class="btn btn-secundario">Editar</a>
+                <button type="button" class="btn btn-peligro" (click)="eliminar(producto)">Eliminar</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

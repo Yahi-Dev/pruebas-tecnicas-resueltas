@@ -1,0 +1,68 @@
+/* Estilos del componente raíz: barra superior, contenedor central y mensaje de notificación. */
+.barra {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  height: 56px;
+  padding: 0 1.5rem;
+  background: var(--color-primario);
+  color: #fff;
+}
+
+.marca {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.barra nav {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.barra nav a {
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+}
+
+/* routerLinkActive="activo" pone esta clase en el enlace de la ruta actual. */
+.barra nav a:hover,
+.barra nav a.activo {
+  border-bottom-color: #fff;
+  color: #fff;
+}
+
+.contenido {
+  max-width: 1040px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.notificacion {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #abefc6;
+  border-radius: var(--radio);
+  background: #ecfdf3;
+  color: var(--color-exito);
+}
+
+.notificacion-error {
+  border-color: #fecdca;
+  background: #fef3f2;
+  color: var(--color-peligro);
+}
+
+.cerrar {
+  border: none;
+  background: none;
+  color: inherit;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}

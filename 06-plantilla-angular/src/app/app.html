@@ -1,0 +1,23 @@
+<!-- PARA USAR ESTE ARCHIVO
+     Qué hace: estructura fija de la app: menú arriba, mensaje de éxito/error y la pantalla de la ruta actual.
+     VA CONECTADO CON: app.routes.ts. Cada enlace del menú tiene que existir como ruta. -->
+<header class="barra">
+  <span class="marca">Banco Web</span>
+  <nav>
+    <!-- CAMBIA AQUÍ: un enlace por entidad, ej. <a routerLink="/clientes" routerLinkActive="activo">Clientes</a> -->
+    <a routerLink="/productos" routerLinkActive="activo">Productos</a>
+  </nav>
+</header>
+
+<main class="contenido">
+  <!-- VA CONECTADO CON: core/notificacion.service.ts (lo llenan el interceptor y los componentes). -->
+  @if (notificacion.mensaje(); as mensaje) {
+    <div class="notificacion" [class.notificacion-error]="mensaje.tipo === 'error'" role="alert">
+      <span>{{ mensaje.texto }}</span>
+      <button type="button" class="cerrar" (click)="notificacion.cerrar()" aria-label="Cerrar">&times;</button>
+    </div>
+  }
+
+  <!-- SIN ESTO NO FUNCIONA: aquí se cargan las pantallas de app.routes.ts. Sin él la URL cambia pero no se ve nada. -->
+  <router-outlet />
+</main>

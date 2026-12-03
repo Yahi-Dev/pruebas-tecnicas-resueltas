@@ -1,0 +1,111 @@
+/* PARA USAR ESTE ARCHIVO
+   Qué hace: estilos globales (colores, tipografía, botones, tarjeta de página). Lo de cada pantalla va en su .css.
+   Dónde va: src/styles.css (lo carga angular.json en "styles").
+   CAMBIA AQUÍ: los colores de :root cambian el look de toda la app. */
+:root {
+  --color-primario: #1f4e79;
+  --color-primario-oscuro: #163a5a;
+  --color-peligro: #b42318;
+  --color-exito: #067647;
+  --color-borde: #d0d5dd;
+  --color-fondo: #f4f6f8;
+  --color-texto: #1d2939;
+  --color-suave: #667085;
+  --radio: 6px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+/* Tarjeta blanca que envuelve cada pantalla. */
+.pagina {
+  padding: 1.5rem;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  background: #fff;
+}
+
+.pagina-encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+/* Botones: sirven igual en <button> y en <a routerLink>. */
+.btn {
+  display: inline-block;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid transparent;
+  border-radius: var(--radio);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-primario {
+  background: var(--color-primario);
+  color: #fff;
+}
+
+.btn-primario:hover:not(:disabled) {
+  background: var(--color-primario-oscuro);
+}
+
+.btn-secundario {
+  border-color: var(--color-borde);
+  background: #fff;
+  color: var(--color-texto);
+}
+
+.btn-secundario:hover {
+  background: #f2f4f7;
+}
+
+.btn-peligro {
+  border-color: #fda29b;
+  background: #fff;
+  color: var(--color-peligro);
+}
+
+.btn-peligro:hover {
+  background: #fef3f2;
+}
+
+/* Mensajes de estado de una pantalla: cargando, lista vacía, error al cargar. */
+.estado {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0;
+  padding: 1rem 0;
+  color: var(--color-suave);
+}
+
+.estado-error {
+  color: var(--color-peligro);
+}

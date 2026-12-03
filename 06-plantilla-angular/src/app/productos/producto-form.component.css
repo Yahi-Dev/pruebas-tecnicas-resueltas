@@ -1,0 +1,75 @@
+/* Estilos del formulario. Los botones (.btn) y .pagina están en src/styles.css. */
+.formulario {
+  display: grid;
+  gap: 1.1rem;
+  max-width: 560px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.campo label {
+  font-weight: 500;
+}
+
+.campo input,
+.campo textarea {
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  font: inherit;
+}
+
+.campo input:focus,
+.campo textarea:focus {
+  border-color: var(--color-primario);
+  outline: 2px solid var(--color-primario);
+  outline-offset: -1px;
+}
+
+/* Angular pone solas las clases ng-invalid y ng-touched: sirven para pintar el borde rojo sin código. */
+.campo .ng-invalid.ng-touched {
+  border-color: var(--color-peligro);
+}
+
+.error {
+  color: var(--color-peligro);
+  font-size: 0.85rem;
+}
+
+.fila {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.campo-check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+}
+
+.errores-generales {
+  margin: 0;
+  padding: 0.75rem 1rem 0.75rem 2rem;
+  border: 1px solid #fecdca;
+  border-radius: var(--radio);
+  background: #fef3f2;
+  color: var(--color-peligro);
+}
+
+.botones {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+@media (max-width: 560px) {
+  .fila {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,96 @@
+<!-- PARA USAR ESTE ARCHIVO
+     Qué hace: formulario de crear/editar producto con los mensajes de error bajo cada campo.
+     VA CONECTADO CON: producto-form.component.ts (form, guardar(), tieneError(), errorDeLaApi()).
+     Cada formControlName tiene que existir en form; si no, sale "Cannot find control with name: '...'".
+     CAMBIA AQUÍ: un bloque .campo por cada propiedad de tu entidad, con un mensaje por cada Validator. -->
+<section class="pagina">
+  <header class="pagina-encabezado">
+    <h1>{{ id === null ? 'Nuevo producto' : 'Editar producto' }}</h1>
+  </header>
+
+  <!-- SIN ESTO NO FUNCIONA: [formGroup] enlaza el <form> con la propiedad form del .ts y (ngSubmit) llama a guardar(). -->
+  <form [formGroup]="form" (ngSubmit)="guardar()" class="formulario" novalidate>
+    <div class="campo">
+      <label for="nombre">Nombre</label>
+      <input id="nombre" type="text" formControlName="nombre" autocomplete="off" />
+      @if (tieneError('nombre', 'required')) {
+        <small class="error">El nombre es obligatorio.</small>
+      }
+      @if (tieneError('nombre', 'maxlength')) {
+        <small class="error">El nombre no puede pasar de 100 caracteres.</small>
+      }
+      @if (errorDeLaApi('nombre'); as mensaje) {
+        <small class="error">{{ mensaje }}</small>
+      }
+    </div>
+
+    <div class="campo">
+      <label for="descripcion">Descripción (opcional)</label>
+      <textarea id="descripcion" rows="3" formControlName="descripcion"></textarea>
+      @if (tieneError('descripcion', 'maxlength')) {
+        <small class="error">La descripción no puede pasar de 500 caracteres.</small>
+      }
+      @if (errorDeLaApi('descripcion'); as mensaje) {
+        <small class="error">{{ mensaje }}</small>
+      }
+    </div>
+
+    <div class="fila">
+      <div class="campo">
+        <label for="precio">Precio (RD$)</label>
+        <!-- OJO: type="number" hace que Angular entregue un number. Con type="text" llega un string
+             y la API responde 400 "The JSON value could not be converted to System.Decimal". -->
+        <input id="precio" type="number" step="0.01" formControlName="precio" />
+        @if (tieneError('precio', 'required')) {
+          <small class="error">El precio es obligatorio.</small>
+        }
+        @if (tieneError('precio', 'mayorQueCero')) {
+          <small class="error">El precio debe ser mayor que 0.</small>
+        }
+        @if (errorDeLaApi('precio'); as mensaje) {
+          <small class="error">{{ mensaje }}</small>
+        }
+      </div>
+
+      <div class="campo">
+        <label for="stock">Stock</label>
+        <input id="stock" type="number" step="1" formControlName="stock" />
+        @if (tieneError('stock', 'required')) {
+          <small class="error">El stock es obligatorio.</small>
+        }
+        @if (tieneError('stock', 'min')) {
+          <small class="error">El stock no puede ser negativo.</small>
+        }
+        @if (tieneError('stock', 'pattern')) {
+          <small class="error">El stock debe ser un número entero.</small>
+        }
+        @if (errorDeLaApi('stock'); as mensaje) {
+          <small class="error">{{ mensaje }}</small>
+        }
+      </div>
+    </div>
+
+    <!-- El POST no lleva "activo"; solo se cambia al editar (PUT). -->
+    @if (id !== null) {
+      <label class="campo-check">
+        <input type="checkbox" formControlName="activo" />
+        Activo
+      </label>
+    }
+
+    @if (erroresGenerales().length > 0) {
+      <ul class="errores-generales">
+        @for (mensaje of erroresGenerales(); track $index) {
+          <li>{{ mensaje }}</li>
+        }
+      </ul>
+    }
+
+    <div class="botones">
+      <button type="submit" class="btn btn-primario" [disabled]="guardando()">
+        {{ guardando() ? 'Guardando...' : 'Guardar' }}
+      </button>
+      <a routerLink="/productos" class="btn btn-secundario">Cancelar</a>
+    </div>
+  </form>
+</section>
