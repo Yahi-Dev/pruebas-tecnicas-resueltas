@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <!-- Los archivos de ejemplo van junto al ejecutable: así dotnet run funciona desde cualquier carpeta. -->
+  <ItemGroup>
+    <None Include="..\..\datos\*.csv" LinkBase="datos" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

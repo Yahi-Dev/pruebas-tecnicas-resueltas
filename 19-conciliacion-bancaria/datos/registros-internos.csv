@@ -1,0 +1,16 @@
+Fecha,Referencia,Concepto,Monto
+2026-11-02,DEP-1001,Cobro factura 501 Ana Martínez,25000.00
+2026-11-03,TRF-2001,Cobro factura 502 Luis Rodríguez,12500.00
+2026-11-03,CHQ-3001,Cheque 3001 a Servicios Generales,-8000.00
+2026-11-05,PAG-4001,Pago factura 88 Ferretería Central,-15750.50
+2026-11-08,DEP-1002,Cobro factura 503 Carmen Peña,18000.00
+2026-11-10,TRF-2002,Cobro factura 504 José Fernández,9500.00
+2026-11-11,CHQ-3002,Cheque 3002 a Transportes del Norte,-4500.00
+2026-11-14,,Compra de chequera,-1200.00
+2026-11-16,TRF-2004,Cobro factura 507,mil quinientos
+2026-11-18,PAG-4002,Pago de energía eléctrica,-6230.75
+2026-11-20,DEP-1003,Cobro factura 505 María Gómez,7500.00
+2026-11-21,TRF-2003,Cobro factura 506 Rosa Castillo,30000.00
+2026-11-27,CHQ-3003,Cheque 3003 a Imprenta Nacional,-3200.00
+2026-11-29,DEP-1004,Depósito en tránsito,5000.00
+2026-11-30,PAG-4003,Pago de nómina de noviembre,-45000.00

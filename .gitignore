@@ -80,3 +80,6 @@ secrets.json
 *.pfx
 *.pem
 *.key
+
+# ---------- Reportes que generan las consolas al correrlas ----------
+salida/
