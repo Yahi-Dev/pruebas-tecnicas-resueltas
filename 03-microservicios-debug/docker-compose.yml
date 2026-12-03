@@ -1,0 +1,22 @@
+# RabbitMQ para probar el modo "Cola:Tipo=RabbitMq" de los dos servicios.
+#   docker compose up -d        -> broker en localhost:5672, panel en http://localhost:15672 (guest / guest)
+#   docker compose down -v      -> lo borra todo (también las colas)
+# Los servicios se corren con dotnet run (ver README).
+
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq-banco
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmq-datos:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  rabbitmq-datos:

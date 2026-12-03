@@ -1,0 +1,50 @@
+### Peticiones para reproducir cada caso (VS Code con REST Client o Visual Studio 2022).
+### Sirven para antes/ y despues/: los dos usan los mismos puertos.
+
+@cuentas = http://localhost:5030
+@notificaciones = http://localhost:5031
+
+### 1. Depósito con un Correlation ID propio: búscalo en la consola de los DOS servicios
+POST {{cuentas}}/api/cuentas/1001/depositos
+Content-Type: application/json
+X-Correlation-Id: demo-001
+
+{ "monto": 250 }
+
+### 2. Saldo de la cuenta (para ver si el depósito entró aunque la respuesta haya sido un error)
+GET {{cuentas}}/api/cuentas/1001
+
+### 3. Qué SMS y correos salieron (para ver duplicados)
+GET {{notificaciones}}/api/notificaciones/enviadas
+
+### 4. Monto inválido: 400 con ProblemDetails (en despues/ trae correlationId)
+POST {{cuentas}}/api/cuentas/1001/depositos
+Content-Type: application/json
+
+{ "monto": 0 }
+
+### 5. Cuenta que no existe: 404
+POST {{cuentas}}/api/cuentas/9999/depositos
+Content-Type: application/json
+
+{ "monto": 100 }
+
+### 6. Health checks (solo despues/; en antes/ dan 404)
+GET {{cuentas}}/health
+
+###
+GET {{notificaciones}}/health
+
+### 7. Mandar a mano un mensaje repetido a la cola en memoria (mismo mensajeId dos veces)
+POST {{notificaciones}}/api/cola/mensajes
+Content-Type: application/json
+
+{
+  "mensajeId": "3f2c1a8e-0000-4000-8000-000000000001",
+  "numeroCuenta": "1002",
+  "tipo": "Deposito",
+  "monto": 75,
+  "saldoNuevo": 1575,
+  "fechaUtc": "2026-12-03T12:00:00Z",
+  "correlationId": "demo-manual"
+}

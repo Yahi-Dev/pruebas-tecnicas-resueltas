@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Contratos", "Contratos\Contratos.csproj", "{CC168B6C-F62E-4C49-BDE7-B9F3A382033B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Cuentas.Api", "Cuentas.Api\Cuentas.Api.csproj", "{D259C002-BB13-4109-AA56-558764E75668}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Notificaciones.Api", "Notificaciones.Api\Notificaciones.Api.csproj", "{2791A778-8609-4C45-8D25-B7E5F5A92FAE}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{CC168B6C-F62E-4C49-BDE7-B9F3A382033B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CC168B6C-F62E-4C49-BDE7-B9F3A382033B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CC168B6C-F62E-4C49-BDE7-B9F3A382033B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CC168B6C-F62E-4C49-BDE7-B9F3A382033B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D259C002-BB13-4109-AA56-558764E75668}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D259C002-BB13-4109-AA56-558764E75668}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D259C002-BB13-4109-AA56-558764E75668}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D259C002-BB13-4109-AA56-558764E75668}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2791A778-8609-4C45-8D25-B7E5F5A92FAE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2791A778-8609-4C45-8D25-B7E5F5A92FAE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2791A778-8609-4C45-8D25-B7E5F5A92FAE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2791A778-8609-4C45-8D25-B7E5F5A92FAE}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

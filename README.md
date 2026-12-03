@@ -15,6 +15,7 @@ Material de consulta para pruebas técnicas de desarrollador .NET (C#, ASP.NET C
 | 00 | [chuleta](00-chuleta/CHULETA.md) | repasar en 5 minutos comandos, errores comunes, teoría y cómo diagnosticar |
 | 01 | [plantilla-base](01-plantilla-base) | crear una API desde cero: CRUD con capas, EF Core, validaciones, manejo de errores y tests |
 | 02 | [arreglar-api-con-errores](02-arreglar-api-con-errores) | encontrar y corregir errores en una API que ya existe |
+| 03 | [microservicios-debug](03-microservicios-debug) | depurar servicios que se hablan por HTTP o por cola (timeouts, reintentos, duplicados, correlation ID) |
 | 06 | [plantilla-angular](06-plantilla-angular) | un frontend en Angular que consuma la API |
 | 07 | [solid-antes-y-despues](07-solid-antes-y-despues) | explicar o aplicar los principios SOLID |
 
