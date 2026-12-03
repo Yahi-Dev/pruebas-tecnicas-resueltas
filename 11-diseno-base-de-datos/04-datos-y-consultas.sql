@@ -65,8 +65,11 @@ BEGIN
     SET NOCOUNT ON;
     SET XACT_ABORT ON;
 
+    -- OJO: el CAST de la tasa hace falta. TasaAnual es DECIMAL(5,2) y "TasaAnual / 1200" deja solo 7 decimales
+    --      (14.50 % da 0.0120833) por las reglas de escala de la división de DECIMAL: la cuota de PR-0002 saldría
+    --      19,999.02 en vez de 19,999.04. Con el CAST queda 0.0120833333.
     DECLARE @Monto DECIMAL(18,2), @TasaMensual DECIMAL(19,10), @Plazo SMALLINT, @Desembolso DATE;
-    SELECT  @Monto = Monto, @TasaMensual = TasaAnual / 1200, @Plazo = PlazoMeses, @Desembolso = FechaDesembolso
+    SELECT  @Monto = Monto, @TasaMensual = CAST(TasaAnual AS DECIMAL(19,10)) / 1200, @Plazo = PlazoMeses, @Desembolso = FechaDesembolso
     FROM    dbo.Prestamos
     WHERE   PrestamoId = @PrestamoId AND Estado = 'DESEMBOLSADO';
 
@@ -161,7 +164,7 @@ JOIN    dbo.Oficiales         AS o  ON o.OficialId = p.OficialId
 LEFT JOIN dbo.Cuotas          AS cu ON cu.PrestamoId = p.PrestamoId
 GROUP BY p.NumeroPrestamo, c.Nombres, c.Apellidos, pr.Nombre, o.Nombre, p.Estado, p.Monto
 ORDER BY p.NumeroPrestamo;
--- Resultado: PR-0001 saldo 21,391.57; PR-0002 saldo 768,802.17; PR-0003 SOLICITADO con saldo 0.
+-- Resultado: PR-0001 saldo 21,391.57; PR-0002 saldo 768,802.21; PR-0003 SOLICITADO con saldo 0.
 
 -- 2. Cuotas vencidas a la fecha de corte, con días de atraso y rango de mora (lo que pide cobros y el regulador).
 SELECT  p.NumeroPrestamo,
@@ -179,7 +182,7 @@ WHERE   cu.Estado <> 'PAGADA'                 -- usa el índice filtrado IX_Cuot
   AND   cu.FechaVencimiento < @FechaCorte
 ORDER BY DiasAtraso DESC;
 -- Resultado: PR-0001 cuota 10 (venció 2026-11-10, 23 días, pendiente 3,884.88 porque abonó 5,000)
---            y PR-0002 cuota 9 (venció 2026-11-15, 18 días, pendiente 19,999.02). Las dos en el rango 1-30.
+--            y PR-0002 cuota 9 (venció 2026-11-15, 18 días, pendiente 19,999.04). Las dos en el rango 1-30.
 
 -- 3. Garantes de cada préstamo y de qué préstamos es garante cada cliente.
 SELECT  p.NumeroPrestamo, STRING_AGG(CONCAT(c.Nombres, ' ', c.Apellidos), ', ') AS Garantes
@@ -206,7 +209,7 @@ SELECT  p.NumeroPrestamo, g.Descripcion, g.ValorTasado,
 FROM    dbo.Garantias AS g
 JOIN    dbo.Prestamos AS p ON p.PrestamoId = g.PrestamoId
 CROSS APPLY (SELECT SUM(Capital - CapitalPagado) AS SaldoCapital FROM dbo.Cuotas WHERE PrestamoId = p.PrestamoId) AS s;
--- Resultado: PR-0002 | Toyota Corolla 2024... | 1,200,000.00 | 768,802.17 | 64.07.
+-- Resultado: PR-0002 | Toyota Corolla 2024... | 1,200,000.00 | 768,802.21 | 64.07.
 GO
 
 /* =====================================================================================================
