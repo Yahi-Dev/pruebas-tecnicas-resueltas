@@ -1,0 +1,102 @@
+### Pedidos de prueba (VS Code con REST Client o Visual Studio). Antes: crear la base con los scripts de sql/.
+@url = http://localhost:5140
+
+### Todas las cuentas
+GET {{url}}/api/cuentas
+
+### Filtro por titular y solo activas
+GET {{url}}/api/cuentas?titular=an&soloActivas=true
+
+### Intento de inyección SQL: devuelve [] porque el texto viaja como parámetro
+GET {{url}}/api/cuentas?titular=' OR 1=1 --
+
+### Una cuenta
+GET {{url}}/api/cuentas/1
+
+### Crear (201 con Location)
+POST {{url}}/api/cuentas
+Content-Type: application/json
+
+{
+  "numeroCuenta": "1000000099",
+  "titular": "Rosa Castillo",
+  "tipo": "Ahorro",
+  "saldoInicial": 2500
+}
+
+### Crear con el mismo número otra vez: 409
+POST {{url}}/api/cuentas
+Content-Type: application/json
+
+{
+  "numeroCuenta": "1000000001",
+  "titular": "Repetida",
+  "tipo": "Corriente",
+  "saldoInicial": 0
+}
+
+### Datos inválidos: 400 con los errores por campo
+POST {{url}}/api/cuentas
+Content-Type: application/json
+
+{
+  "numeroCuenta": "12AB",
+  "titular": "",
+  "tipo": "Ahorro",
+  "saldoInicial": -5
+}
+
+### Actualizar: 204
+PUT {{url}}/api/cuentas/3
+Content-Type: application/json
+
+{
+  "titular": "Carmen Peña Díaz",
+  "tipo": "Corriente",
+  "activa": true
+}
+
+### Transferencia con la transacción manejada desde C#
+POST {{url}}/api/transferencias
+Content-Type: application/json
+
+{
+  "origenId": 1,
+  "destinoId": 2,
+  "monto": 1500
+}
+
+### La misma con el procedimiento sp_Transferir
+POST {{url}}/api/transferencias
+Content-Type: application/json
+
+{
+  "origenId": 1,
+  "destinoId": 2,
+  "monto": 1500,
+  "usarProcedimiento": true
+}
+
+### Saldo insuficiente: 422 (la cuenta 3 empieza en 0)
+POST {{url}}/api/transferencias
+Content-Type: application/json
+
+{
+  "origenId": 3,
+  "destinoId": 1,
+  "monto": 100,
+  "usarProcedimiento": true
+}
+
+### Cuenta inactiva o inexistente: 404 (la 4 está inactiva)
+POST {{url}}/api/transferencias
+Content-Type: application/json
+
+{
+  "origenId": 4,
+  "destinoId": 1,
+  "monto": 100
+}
+
+### Borrar una cuenta con movimientos: 409
+DELETE {{url}}/api/cuentas/1

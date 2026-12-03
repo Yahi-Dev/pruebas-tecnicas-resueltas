@@ -26,6 +26,7 @@ Material de consulta para pruebas técnicas de desarrollador .NET (C#, ASP.NET C
 | 11 | [diseno-base-de-datos](11-diseno-base-de-datos) | diseñar un modelo de datos y normalizarlo |
 | 12 | [algoritmos-csharp](12-algoritmos-csharp) | resolver katas o algoritmos en C# y explicar su Big O |
 | 13 | [linq-ejercicios](13-linq-ejercicios) | consultas LINQ sobre colecciones en memoria |
+| 14 | [dapper-y-ado-net](14-dapper-y-ado-net) | acceso a datos sin EF Core: ADO.NET o Dapper, stored procedures |
 | 15 | [consumir-api-externa](15-consumir-api-externa) | integrar una API REST externa con reintentos, timeouts y caché |
 | 16 | [servicio-soap](16-servicio-soap) | exponer o consumir un servicio SOAP (WSDL) |
 | 17 | [mvc-razor-crud](17-mvc-razor-crud) | un CRUD con vistas (MVC y Razor) en vez de una API |

@@ -1,0 +1,36 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{DF30C640-7EAA-4B3F-A685-BEE9BFA6896E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CuentasSql.Api", "src\CuentasSql.Api\CuentasSql.Api.csproj", "{FC26D296-EB4D-416B-A378-699BDB2E340A}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{E2DDCC73-98DD-41BD-B64B-023C25C3C621}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CuentasSql.Tests", "tests\CuentasSql.Tests\CuentasSql.Tests.csproj", "{E87FF34D-11B9-46AF-B396-48701B3694FA}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{FC26D296-EB4D-416B-A378-699BDB2E340A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FC26D296-EB4D-416B-A378-699BDB2E340A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FC26D296-EB4D-416B-A378-699BDB2E340A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FC26D296-EB4D-416B-A378-699BDB2E340A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E87FF34D-11B9-46AF-B396-48701B3694FA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E87FF34D-11B9-46AF-B396-48701B3694FA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E87FF34D-11B9-46AF-B396-48701B3694FA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E87FF34D-11B9-46AF-B396-48701B3694FA}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{FC26D296-EB4D-416B-A378-699BDB2E340A} = {DF30C640-7EAA-4B3F-A685-BEE9BFA6896E}
+		{E87FF34D-11B9-46AF-B396-48701B3694FA} = {E2DDCC73-98DD-41BD-B64B-023C25C3C621}
+	EndGlobalSection
+EndGlobal
