@@ -1,0 +1,50 @@
+# Sobres SOAP crudos desde Visual Studio o VS Code (extensión REST Client): clic en "Send Request".
+# Es lo mismo que hace Postman: POST, body raw XML, Content-Type text/xml y el header SOAPAction.
+# CAMBIA AQUÍ: el puerto si lo cambiaste en Properties/launchSettings.json
+@servicio = http://localhost:5160/ServicioCuentas.svc
+
+### WSDL
+GET {{servicio}}?wsdl
+
+### ConsultarSaldo
+POST {{servicio}}
+Content-Type: text/xml; charset=utf-8
+SOAPAction: "http://bancoejemplo.com.do/cuentas/v1/IServicioCuentas/ConsultarSaldo"
+
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+  <s:Body>
+    <ConsultarSaldo xmlns="http://bancoejemplo.com.do/cuentas/v1">
+      <numeroCuenta>1001-0001</numeroCuenta>
+    </ConsultarSaldo>
+  </s:Body>
+</s:Envelope>
+
+### RegistrarDeposito
+POST {{servicio}}
+Content-Type: text/xml; charset=utf-8
+SOAPAction: "http://bancoejemplo.com.do/cuentas/v1/IServicioCuentas/RegistrarDeposito"
+
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+  <s:Body>
+    <RegistrarDeposito xmlns="http://bancoejemplo.com.do/cuentas/v1">
+      <solicitud>
+        <NumeroCuenta>1001-0001</NumeroCuenta>
+        <Monto>1500.50</Monto>
+        <Concepto>Depósito en ventanilla</Concepto>
+      </solicitud>
+    </RegistrarDeposito>
+  </s:Body>
+</s:Envelope>
+
+### Fault: la cuenta no existe (HTTP 500 con <s:Fault> y el detalle ErrorServicio)
+POST {{servicio}}
+Content-Type: text/xml; charset=utf-8
+SOAPAction: "http://bancoejemplo.com.do/cuentas/v1/IServicioCuentas/ConsultarSaldo"
+
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+  <s:Body>
+    <ConsultarSaldo xmlns="http://bancoejemplo.com.do/cuentas/v1">
+      <numeroCuenta>9999-9999</numeroCuenta>
+    </ConsultarSaldo>
+  </s:Body>
+</s:Envelope>

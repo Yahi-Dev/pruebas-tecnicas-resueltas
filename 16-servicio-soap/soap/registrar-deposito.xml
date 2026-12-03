@@ -1,0 +1,15 @@
+<!-- Sobre SOAP 1.1 para RegistrarDeposito. Enviar con:
+     curl -X POST http://localhost:5160/ServicioCuentas.svc -H "Content-Type: text/xml; charset=utf-8" -H "SOAPAction: \"http://bancoejemplo.com.do/cuentas/v1/IServicioCuentas/RegistrarDeposito\"" --data-binary @soap/registrar-deposito.xml
+     OJO: los elementos de "solicitud" van en el orden del DataContract (NumeroCuenta, Monto, Concepto).
+     Prueba Monto 0 para ver un fault MONTO_INVALIDO. -->
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+  <s:Body>
+    <RegistrarDeposito xmlns="http://bancoejemplo.com.do/cuentas/v1">
+      <solicitud>
+        <NumeroCuenta>1001-0001</NumeroCuenta>
+        <Monto>1500.50</Monto>
+        <Concepto>Depósito en ventanilla</Concepto>
+      </solicitud>
+    </RegistrarDeposito>
+  </s:Body>
+</s:Envelope>

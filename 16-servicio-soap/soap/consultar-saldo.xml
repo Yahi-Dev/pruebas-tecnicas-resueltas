@@ -1,0 +1,10 @@
+<!-- Sobre SOAP 1.1 para ConsultarSaldo. Enviar con:
+     curl -X POST http://localhost:5160/ServicioCuentas.svc -H "Content-Type: text/xml; charset=utf-8" -H "SOAPAction: \"http://bancoejemplo.com.do/cuentas/v1/IServicioCuentas/ConsultarSaldo\"" --data-binary @soap/consultar-saldo.xml
+     CAMBIA AQUÍ: el número de cuenta. Prueba 9999-9999 para ver un fault CUENTA_NO_EXISTE. -->
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+  <s:Body>
+    <ConsultarSaldo xmlns="http://bancoejemplo.com.do/cuentas/v1">
+      <numeroCuenta>1001-0001</numeroCuenta>
+    </ConsultarSaldo>
+  </s:Body>
+</s:Envelope>
