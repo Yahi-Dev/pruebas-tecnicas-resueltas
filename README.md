@@ -34,6 +34,7 @@ Material de consulta para pruebas técnicas de desarrollador .NET (C#, ASP.NET C
 | 19 | [conciliacion-bancaria](19-conciliacion-bancaria) | comparar dos fuentes de datos y reportar coincidencias y diferencias |
 | 20 | [procesos-programados](20-procesos-programados) | un proceso que corra cada cierto tiempo (BackgroundService, Hangfire) |
 | 21 | [cqrs-mediatr](21-cqrs-mediatr) | CQRS, MediatR o pipeline behaviors |
+| 22 | [patrones-de-diseno](22-patrones-de-diseno) | aplicar o explicar patrones de diseño |
 | 26 | [auth-jwt](26-auth-jwt) | login, JWT, roles y endpoints protegidos |
 | 27 | [validador-cedula-dominicana](27-validador-cedula-dominicana) | validar la cédula dominicana |
 | 28 | [calculadora-prestamos](28-calculadora-prestamos) | calcular la cuota de un préstamo y su tabla de amortización |
