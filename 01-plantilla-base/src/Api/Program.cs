@@ -4,6 +4,7 @@
 // Depende de: Application (servicios, validadores) e Infrastructure (AppDbContext, repositorios).
 // Registrar: cada entidad nueva necesita su repositorio y su servicio aquí (nueva-entidad.ps1 lo hace solo).
 
+using System.Diagnostics;
 using Api.Common;
 using Application.Productos;
 using FluentValidation;
@@ -58,7 +59,9 @@ builder.Services.AddSwaggerGen(c =>
     if (File.Exists(xml))
         c.IncludeXmlComments(xml);
 });
-builder.Services.AddProblemDetails();
+// OJO: AddProblemDetails() solo no pone el traceId en lo que escribe GlobalExceptionHandler; así sí lo lleva.
+builder.Services.AddProblemDetails(opciones => opciones.CustomizeProblemDetails = contexto =>
+    contexto.ProblemDetails.Extensions.TryAdd("traceId", Activity.Current?.Id ?? contexto.HttpContext.TraceIdentifier));
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 
 // CAMBIA AQUÍ: los orígenes del frontend van en appsettings.json -> "Cors:Origenes".
