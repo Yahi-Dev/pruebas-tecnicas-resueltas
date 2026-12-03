@@ -36,6 +36,7 @@ Material de consulta para pruebas técnicas de desarrollador .NET (C#, ASP.NET C
 | 26 | [auth-jwt](26-auth-jwt) | login, JWT, roles y endpoints protegidos |
 | 27 | [validador-cedula-dominicana](27-validador-cedula-dominicana) | validar la cédula dominicana |
 | 28 | [calculadora-prestamos](28-calculadora-prestamos) | calcular la cuota de un préstamo y su tabla de amortización |
+| 29 | [procesar-archivo-csv](29-procesar-archivo-csv) | leer, validar y resumir un archivo CSV |
 
 ## Cómo están escritos los comentarios
 

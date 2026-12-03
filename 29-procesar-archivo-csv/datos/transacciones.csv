@@ -1,0 +1,31 @@
+Fecha,Cuenta,Tipo,Monto,Descripcion
+2026-11-01,1000000001,Deposito,25000.00,Depósito de nómina
+2026-11-01,1000000002,Deposito,8500.50,Apertura de cuenta
+2026-11-02,1000000001,Retiro,1500.00,Cajero automático
+2026-11-02,1000000003,Deposito,120000.00,Transferencia recibida
+2026-11-03,1000000002,Retiro,500.25,Compra en supermercado
+2026-11-03,1000000002,Deposito,1500.00
+2026-11-04,1000000001,Retiro,abc,Cajero automático
+2026-11-04,1000000003,Retiro,20000.00,Pago de préstamo
+2026-11-05,1000000003,Deposito,-250.00,Ajuste
+2026-11-05,1000000001,Retiro,1200.00,"Pago, servicios"
+
+2026-11-06,1000000002,Retiro,0,Retiro en cero
+2026-02-30,1000000001,Deposito,100.00,Fecha que no existe
+2026-11-07,1000000003,Transferencia,500.00,Tipo no soportado
+2026-11-07,1000000001,Deposito,3200.00,"Cheque ""devuelto"" y redepositado"
+07/11/2026,1000000002,Deposito,750.00,Fecha con otro formato
+2026-11-08,1000000004,Deposito,15000.00,Apertura de cuenta
+2026-11-08,1000000004,Retiro,2500.00,Pago de tarjeta
+2026-11-09,1000000002,Deposito,"1500,50",Monto con coma decimal
+2026-11-09,1000000003,Retiro,4800.00,"Pago de luz, agua y teléfono"
+2026-11-10,,Deposito,100.00,Sin cuenta
+2026-11-10,1000000001,Retiro,950.75,Compra en farmacia
+2026-11-11,1000000004,Deposito,600.00,Reembolso,extra
+2026-11-11,1000000002,Retiro,300.00,"Comillas sin cerrar
+2026-11-12,1000000003,Deposito,7500.00,Depósito en sucursal
+2026-11-12,1000000001,Deposito,450.00,Intereses ganados
+2026-11-13,1000000004,Retiro,1000.00,Retiro en ventanilla
+2026-11-13,1000000002,Deposito,2000.00,Transferencia recibida
+2026-11-14,1000000003,Retiro,350.00,Comisión por manejo
+2026-11-14,1000000001,deposito,100.00,Tipo en minúsculas (se acepta)
