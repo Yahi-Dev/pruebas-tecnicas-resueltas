@@ -1,0 +1,41 @@
+# Pruebas técnicas resueltas
+
+Material de consulta para pruebas técnicas de desarrollador .NET (C#, ASP.NET Core, EF Core, SQL Server, Angular y React). Cada carpeta es una prueba resuelta: trae su enunciado, el código funcionando, tests y una guía para copiar y pegar rápido. Dominio bancario siempre que se puede: clientes, cuentas, transacciones y préstamos.
+
+## Empieza por aquí
+
+1. [GUIA-90-MINUTOS.md](GUIA-90-MINUTOS.md): qué hacer minuto a minuto y a qué carpeta ir según lo que pida la prueba.
+2. [00-chuleta/CHULETA.md](00-chuleta/CHULETA.md): comandos, errores comunes, teoría y cómo diagnosticar.
+
+## Índice
+
+| # | Proyecto | Úsalo cuando la prueba pida... |
+|---|---|---|
+| 00 | [chuleta](00-chuleta/CHULETA.md) | repasar en 5 minutos comandos, errores comunes, teoría y cómo diagnosticar |
+
+## Cómo están escritos los comentarios
+
+Los comentarios son notas para copiar y pegar. Búscalos con Ctrl+F:
+
+| Marca | Qué significa |
+|---|---|
+| `PARA USAR ESTE ARCHIVO` | qué hace el archivo, a qué carpeta va, de qué depende y qué hay que registrar o configurar |
+| `PASO 1`, `PASO 2`... | el orden en que se arma algo |
+| `CAMBIA AQUÍ` | lo que hay que renombrar o ajustar al copiarlo (entidad, cadena de conexión, rutas) |
+| `SIN ESTO NO FUNCIONA` | líneas obligatorias y el error que sale si faltan |
+| `OJO` | errores comunes o detalles fáciles de olvidar |
+| `VA CONECTADO CON` | a qué otro archivo y método está ligado |
+
+Cada README tiene las mismas secciones: **Enunciado**, **Copiar y pegar en N pasos**, **Archivos clave**, **Si da error**, **Cómo lo explico al evaluador** y **Comandos**.
+
+## Requisitos
+
+- .NET 8 SDK (`dotnet --list-sdks`).
+- Node.js 20.19 o superior, solo para los proyectos de Angular y React.
+- Opcional: SQL Server o LocalDB (casi todo arranca con SQLite o InMemory sin instalar nada) y Docker.
+
+```bash
+git clone https://github.com/Yahi-Dev/pruebas-tecnicas-resueltas.git
+cd pruebas-tecnicas-resueltas/01-plantilla-base
+dotnet test
+```

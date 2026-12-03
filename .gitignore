@@ -1,0 +1,82 @@
+# ---------- .NET / Visual Studio ----------
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.rsuser
+*.userprefs
+*.DotSettings.user
+_ReSharper*/
+.idea/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+bld/
+artifacts/
+publish/
+*.pubxml
+*.publishproj
+PublishScripts/
+*.nupkg
+*.snupkg
+packages/
+!**/[Pp]ackages/build/
+
+# ---------- Tests y cobertura ----------
+TestResults/
+[Tt]est[Rr]esult*/
+coverage/
+coverage*.json
+coverage*.xml
+coverage*.info
+*.coverage
+*.coveragexml
+*.trx
+
+# ---------- Logs ----------
+logs/
+[Ll]og/
+*.log
+
+# ---------- Bases de datos locales (SQLite, LocalDB) ----------
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.sqlite
+*.sqlite3
+*.mdf
+*.ldf
+
+# ---------- Node / Angular / React ----------
+node_modules/
+dist/
+out-tsc/
+.angular/
+.npm/
+.eslintcache
+.sass-cache/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---------- Editores y sistema ----------
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# ---------- Secretos y variables de entorno ----------
+.env
+.env.*
+!.env.example
+secrets.json
+*.pfx
+*.pem
+*.key
