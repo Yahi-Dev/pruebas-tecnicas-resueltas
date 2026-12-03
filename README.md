@@ -19,6 +19,7 @@ Material de consulta para pruebas técnicas de desarrollador .NET (C#, ASP.NET C
 | 04 | [optimizacion-consultas](04-optimizacion-consultas) | optimizar consultas lentas en SQL Server o en EF Core |
 | 06 | [plantilla-angular](06-plantilla-angular) | un frontend en Angular que consuma la API |
 | 07 | [solid-antes-y-despues](07-solid-antes-y-despues) | explicar o aplicar los principios SOLID |
+| 15 | [consumir-api-externa](15-consumir-api-externa) | integrar una API REST externa con reintentos, timeouts y caché |
 
 ## Cómo están escritos los comentarios
 

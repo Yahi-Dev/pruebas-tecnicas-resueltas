@@ -1,0 +1,28 @@
+# Pruebas rápidas desde Visual Studio o VS Code (extensión REST Client): clic en "Send Request".
+# Primero levanta la API falsa (5151) y luego esta (5150). CAMBIA AQUÍ: los puertos si los cambiaste.
+@api = http://localhost:5150
+@falsa = http://localhost:5151
+
+### Tasas de una moneda base (USD -> DOP, EUR...)
+GET {{api}}/api/tasas/USD
+
+### Conversión de un monto
+GET {{api}}/api/conversiones?monto=100&de=USD&a=DOP
+
+### 404: la moneda no existe
+GET {{api}}/api/tasas/XYZ
+
+### 400: monto y moneda inválidos
+GET {{api}}/api/conversiones?monto=0&de=US&a=DOP
+
+### API falsa directa (mismo JSON que https://open.er-api.com/v6/latest/USD)
+GET {{falsa}}/v6/latest/USD
+
+### API falsa con 3 s de demora (cada parámetro pisa a "Simulacion" de su appsettings.json)
+GET {{falsa}}/v6/latest/USD?demoraMs=3000
+
+### API falsa: siempre 500
+GET {{falsa}}/v6/latest/USD?porcentajeFallos=100
+
+### API falsa: JSON roto
+GET {{falsa}}/v6/latest/USD?jsonInvalido=true
